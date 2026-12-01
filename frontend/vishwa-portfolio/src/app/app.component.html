@@ -1,0 +1,27 @@
+@if (showIntro) {
+  <div
+    class="intro"
+    [class.intro--leave]="introLeaving"
+    [class.intro--reduced]="introReducedMotion"
+    aria-hidden="true">
+    <p class="intro__name">
+      @for (char of introChars; track $index) {
+        <span class="intro__char" [style.--i]="$index">{{ char }}</span>
+      }
+    </p>
+  </div>
+}
+
+<div class="app-shell" [class.app-shell--ready]="!showIntro">
+  <app-navbar />
+  <main>
+    <app-home />
+    <app-about />
+    <app-experience />
+    <app-projects />
+    <app-technologies />
+    <app-education />
+    <app-contact />
+  </main>
+  <app-footer />
+</div>

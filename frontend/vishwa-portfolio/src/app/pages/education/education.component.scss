@@ -1,0 +1,155 @@
+.education {
+  background: var(--section-alt);
+  border-top: none;
+  overflow-x: clip;
+}
+
+:host ::ng-deep .section-header {
+  margin-bottom: 0.85rem;
+}
+
+.education__divider {
+  width: 100%;
+  max-width: 100%;
+  height: 1px;
+  margin: 0.15rem 0 clamp(1.75rem, 4vw, 2.75rem);
+  background: var(--line-strong);
+}
+
+.edu-track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.edu-track__item {
+  position: relative;
+  min-width: 0;
+  transition: transform 0.22s ease;
+}
+
+.edu-track__point {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  margin-bottom: 0.85rem;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.edu-track__year {
+  margin: 0 0 0.4rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.edu-track__title {
+  margin: 0 0 0.4rem;
+  font-size: clamp(0.88rem, 1.8vw, 1rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+
+.edu-track__school {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: clamp(0.9rem, 1.6vw, 0.98rem);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.edu-track__item:hover {
+  transform: translateY(-3px);
+}
+
+.edu-track__item:hover .edu-track__point {
+  background: var(--accent-2);
+  box-shadow: 0 0 0 5px var(--accent-soft);
+  transform: scale(1.08);
+}
+
+.edu-track__item:hover .edu-track__title {
+  color: var(--accent-2);
+}
+
+/* Mobile / small tablet: vertical timeline */
+@media (max-width: 799px) {
+  .edu-track {
+    gap: 1.65rem;
+  }
+
+  .edu-track::before {
+    content: '';
+    position: absolute;
+    left: 0.32rem;
+    top: 0.35rem;
+    bottom: 0.35rem;
+    width: 1px;
+    background: linear-gradient(180deg, var(--accent), var(--line));
+  }
+
+  .edu-track__item {
+    padding-left: 1.75rem;
+  }
+
+  .edu-track__point {
+    position: absolute;
+    left: 0;
+    top: 0.2rem;
+    margin-bottom: 0;
+  }
+}
+
+/* Desktop / large tablet: horizontal timeline */
+@media (min-width: 800px) {
+  .edu-track {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(1.25rem, 3vw, 2.5rem);
+    padding-top: 0.15rem;
+  }
+
+  .edu-track::before {
+    content: '';
+    position: absolute;
+    left: 0.4rem;
+    right: 0.4rem;
+    top: 0.52rem;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent), var(--line-strong) 45%, var(--line));
+    z-index: 0;
+  }
+
+  .edu-track__item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    z-index: 1;
+  }
+
+  .edu-track__point {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edu-track__item,
+  .edu-track__point {
+    transition: none;
+  }
+
+  .edu-track__item:hover {
+    transform: none;
+  }
+}

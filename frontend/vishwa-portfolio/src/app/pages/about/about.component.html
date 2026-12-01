@@ -1,0 +1,39 @@
+<section id="about" class="section about">
+  <div class="section-inner">
+    <div class="about__header" appReveal>
+      <app-section-header title="ABOUT ME" />
+    </div>
+
+    <div class="about__layout">
+      <div class="about__visual" appReveal>
+        <figure class="about__frame">
+          <img
+            class="about__image"
+            src="Vishwa_img.jpeg"
+            alt="Vishwaraj Magar"
+            width="640"
+            height="800"
+            loading="lazy"
+            decoding="async" />
+        </figure>
+      </div>
+
+      <div class="about__content" appReveal>
+        <p class="about__copy">
+          I’m a Full-Stack .NET Developer focused on building reliable, scalable web applications and backend systems.
+          I work across Angular, ASP.NET Core, REST APIs, and SQL Server, turning business requirements into clean,
+          practical, and production-ready solutions.
+        </p>
+
+        <div class="about__highlights">
+          @for (item of highlights; track item.label) {
+            <div class="about__item">
+              <strong>{{ item.value }}</strong>
+              <span>{{ item.label }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

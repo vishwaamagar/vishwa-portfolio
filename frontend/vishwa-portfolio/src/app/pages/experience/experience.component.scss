@@ -1,0 +1,119 @@
+.experience {
+  background: transparent;
+  overflow-x: clip;
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  max-width: 48rem;
+  width: 100%;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0.35rem;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 1px;
+  background: linear-gradient(180deg, var(--accent), var(--line));
+}
+
+.timeline__item {
+  position: relative;
+  padding-left: 1.85rem;
+  margin-bottom: clamp(1.75rem, 4vw, 2.4rem);
+  min-width: 0;
+}
+
+.timeline__item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline__marker {
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.timeline__item:hover .timeline__marker {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 5px var(--accent-soft);
+}
+
+.timeline__content {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.timeline__company {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 3.2vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin: 0 0 0.35rem;
+  transition: color 0.2s ease;
+  overflow-wrap: anywhere;
+}
+
+.timeline__title {
+  font-size: clamp(0.95rem, 2.4vw, 1.15rem);
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+  color: var(--text-soft);
+  transition: color 0.2s ease;
+}
+
+.timeline__item:hover .timeline__company,
+.timeline__item:hover .timeline__title {
+  color: var(--accent-2);
+}
+
+.timeline__location {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+}
+
+.timeline__period {
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.85rem;
+}
+
+.timeline__content ul {
+  margin: 0;
+  padding-left: 1.05rem;
+  color: var(--text-soft);
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.timeline__content ul li + li {
+  margin-top: 0.38rem;
+}
+
+@media (max-width: 480px) {
+  .timeline__item {
+    padding-left: 1.65rem;
+  }
+
+  .timeline__content ul {
+    padding-left: 0.95rem;
+    font-size: 0.95rem;
+  }
+}

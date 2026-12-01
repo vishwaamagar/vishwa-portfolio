@@ -1,0 +1,24 @@
+<section id="build" class="section build">
+  <div class="section-inner">
+    <p class="section-label">What I Build</p>
+    <h2 class="section-title">Practical systems across the stack</h2>
+    <p class="section-lead">
+      Work grounded in real delivery across web apps, APIs, data layers, and enterprise modules.
+    </p>
+
+    <div class="build__grid">
+      @for (item of categories; track item.code) {
+        <article class="build__item">
+          <span class="build__code">{{ item.code }}</span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.summary }}</p>
+          <ul>
+            @for (point of item.points; track point) {
+              <li>{{ point }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </div>
+</section>

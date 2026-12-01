@@ -1,0 +1,10 @@
+0000000000000000000000000000000000000000 a0e7e8d16d3e084105c36199c00c5d70d6d56f49 Vishwaraj Magar <vishwaraj.magar@quadone.com> 1791124968 +0530	commit (initial): Initial commit: VISHWA.DEV Angular portfolio.
+a0e7e8d16d3e084105c36199c00c5d70d6d56f49 0000000000000000000000000000000000000000 Vishwaraj Magar <vishwaraj.magar@quadone.com> 1791124970 +0530	Branch: renamed refs/heads/master to refs/heads/main
+0000000000000000000000000000000000000000 a0e7e8d16d3e084105c36199c00c5d70d6d56f49 Vishwaraj Magar <vishwaraj.magar@quadone.com> 1791124970 +0530	Branch: renamed refs/heads/master to refs/heads/main
+a0e7e8d16d3e084105c36199c00c5d70d6d56f49 a0e7e8d16d3e084105c36199c00c5d70d6d56f49 Vishwaraj Magar <vishwaraj.magar@quadone.com> 1791127768 +0530	checkout: moving from main to main
+a0e7e8d16d3e084105c36199c00c5d70d6d56f49 c44cd86ff678f660ef8ab59ea67c4e27f7370cbe Vishwaraj Magar <vishwaraj.magar@quadone.com> 1791127850 +0530	commit: Deploy Angular portfolio to GitHub Pages
+c44cd86ff678f660ef8ab59ea67c4e27f7370cbe 964a2d58552e0683b0171a03d6ac2bd1183ac497 Vishwaraj Magar <vishwaraj.magar@quadone.com> 1791128109 +0530	commit: Fix GitHub Pages workflow without configure-pages step
+964a2d58552e0683b0171a03d6ac2bd1183ac497 19b1392ce5cabc0f4dffb9ac828ae08ec71ed322 Vishwaraj Magar <vishwaraj.magar@quadone.com> 1791132916 +0530	commit: deploy
+19b1392ce5cabc0f4dffb9ac828ae08ec71ed322 19b1392ce5cabc0f4dffb9ac828ae08ec71ed322 Vishwaraj Magar <vishwaraj.magar@quadone.com> 1791134529 +0530	checkout: moving from main to main
+19b1392ce5cabc0f4dffb9ac828ae08ec71ed322 8440c242682e38de8622deafab4de038ada4d9a2 Vishwaraj Magar <vishwaraj.magar@quadone.com> 1791134803 +0530	commit: Fix GitHub Pages assets CV and favicon
+8440c242682e38de8622deafab4de038ada4d9a2 e2685dce7a7c4cd9a8949cdca5596448ba1fe1ae Vishwaraj Magar <vishwaraj.magar@quadone.com> 1791135996 +0530	commit: neww

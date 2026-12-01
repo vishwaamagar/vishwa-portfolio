@@ -1,0 +1,72 @@
+<header class="nav" [class.nav--scrolled]="scrolled">
+  <div class="nav__bar">
+    <a class="brand" href="#home" (click)="onNavClick($event, 'home')" aria-label="VISHWA.DEV home">
+      VISHWA<span>.</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      @for (link of links; track link.id) {
+        <a
+          [href]="'#' + link.id"
+          [class.active]="activeSection === link.id"
+          [class.nav__cta]="link.id === 'contact'"
+          [attr.aria-current]="activeSection === link.id ? 'true' : null"
+          (click)="onNavClick($event, link.id)">
+          {{ link.label }}
+        </a>
+      }
+    </nav>
+
+    <div class="nav__actions">
+      <button
+        type="button"
+        class="nav__theme"
+        (click)="toggleTheme()"
+        [attr.aria-label]="isDark ? 'Switch to light theme' : 'Switch to dark theme'"
+        [attr.title]="isDark ? 'Dark mode' : 'Light mode'">
+        @if (isDark) {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M20.5 14.2A8.2 8.2 0 0 1 9.8 3.5 7.4 7.4 0 1 0 20.5 14.2Z" />
+          </svg>
+        } @else {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6" />
+          </svg>
+        }
+      </button>
+
+      <a class="nav__resume nav__resume--desktop" [href]="cvUrl" download="Vishwaraj_Magar_CV.pdf" (click)="closeMenu()">
+        DOWNLOAD CV
+      </a>
+
+      <button
+        class="nav__toggle"
+        type="button"
+        [attr.aria-expanded]="menuOpen"
+        aria-label="Toggle navigation"
+        (click)="toggleMenu()">
+        <span [ngClass]="{ open: menuOpen }"></span>
+        <span [ngClass]="{ open: menuOpen }"></span>
+        <span [ngClass]="{ open: menuOpen }"></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="nav__drawer" [class.nav__drawer--open]="menuOpen">
+    <nav class="nav__drawer-links" aria-label="Mobile">
+      @for (link of links; track link.id) {
+        <a
+          [href]="'#' + link.id"
+          [class.active]="activeSection === link.id"
+          [class.nav__cta]="link.id === 'contact'"
+          (click)="onNavClick($event, link.id)">
+          {{ link.label }}
+        </a>
+      }
+    </nav>
+    <a class="nav__resume nav__resume--mobile" [href]="cvUrl" download="Vishwaraj_Magar_CV.pdf" (click)="closeMenu()">
+      DOWNLOAD CV
+    </a>
+  </div>
+</header>

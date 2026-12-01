@@ -1,0 +1,95 @@
+.flow {
+  margin-top: 2.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.55rem;
+}
+
+.flow__node {
+  flex: 1 1 9rem;
+  min-width: 8.5rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 1.1rem;
+  padding: 1rem;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.flow__node:hover,
+.flow__node.active {
+  transform: translateY(-4px);
+  border-color: rgba(15, 110, 106, 0.45);
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.flow__node.passed {
+  border-color: rgba(15, 110, 106, 0.28);
+}
+
+.flow__index {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 0.45rem;
+}
+
+.flow__node strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  margin-bottom: 0.25rem;
+}
+
+.flow__node span:last-child {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.flow__connector {
+  width: 1.5rem;
+  align-self: center;
+  display: grid;
+  place-items: center;
+}
+
+.flow__connector span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: rgba(16, 24, 32, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+.flow__connector.active span::after,
+.flow__connector span::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s ease;
+}
+
+.flow__connector.active span::after {
+  transform: scaleX(1);
+}
+
+.architecture__note {
+  margin-top: 1.6rem;
+  max-width: 42rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 720px) {
+  .flow__connector {
+    display: none;
+  }
+}

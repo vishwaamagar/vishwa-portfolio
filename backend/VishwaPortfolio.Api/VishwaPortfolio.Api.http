@@ -1,0 +1,6 @@
+@VishwaPortfolio.Api_HostAddress = http://localhost:5143
+
+GET {{VishwaPortfolio.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

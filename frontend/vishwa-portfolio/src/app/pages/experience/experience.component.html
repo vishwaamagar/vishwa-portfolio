@@ -1,0 +1,27 @@
+<section id="experience" class="section experience">
+  <div class="section-inner">
+    <div appReveal>
+      <app-section-header title="EXPERIENCE" />
+    </div>
+
+    <ol class="timeline">
+      @for (role of roles; track role.company) {
+        <li class="timeline__item" appReveal>
+          <div class="timeline__marker" aria-hidden="true"></div>
+          <div class="timeline__content">
+            <h3 class="timeline__company">{{ role.company }}</h3>
+            <p class="timeline__title">{{ role.title }}</p>
+            <p class="timeline__location">{{ role.location }}</p>
+            <p class="timeline__period">{{ role.period }}</p>
+
+            <ul>
+              @for (bullet of role.bullets; track bullet) {
+                <li>{{ bullet }}</li>
+              }
+            </ul>
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

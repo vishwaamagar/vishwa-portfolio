@@ -1,0 +1,19 @@
+<section id="education" class="section education">
+  <div class="section-inner">
+    <div appReveal>
+      <app-section-header title="EDUCATION" [showRule]="false" />
+      <div class="education__divider" aria-hidden="true"></div>
+    </div>
+
+    <ol class="edu-track" appReveal>
+      @for (entry of entries; track entry.title) {
+        <li class="edu-track__item">
+          <div class="edu-track__point" aria-hidden="true"></div>
+          <p class="edu-track__year">{{ entry.period }}</p>
+          <h3 class="edu-track__title">{{ entry.title }}</h3>
+          <p class="edu-track__school">{{ entry.institution }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

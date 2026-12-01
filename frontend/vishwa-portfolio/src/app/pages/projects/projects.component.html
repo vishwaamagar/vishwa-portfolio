@@ -1,0 +1,46 @@
+<section id="projects" class="section projects">
+  <div class="section-inner">
+    <div appReveal>
+      <app-section-header title="PROJECTS" />
+    </div>
+
+    <div class="projects__list">
+      @for (project of projects; track project.id) {
+        <article
+          class="project"
+          [attr.data-project-name]="project.title"
+          [ngClass]="{ 'project--reverse': project.reverse }"
+          appReveal>
+          <div class="project__visual">
+            <img
+              class="project__image"
+              [src]="project.image"
+              [alt]="project.imageAlt"
+              width="960"
+              height="640"
+              loading="lazy"
+              decoding="async" />
+          </div>
+
+          <div class="project__content">
+            <p class="project__role">{{ project.role }}</p>
+            <h3>{{ project.title }}</h3>
+            <p class="project__description">{{ project.description }}</p>
+
+            <ul class="project__points">
+              @for (point of project.points; track point) {
+                <li>{{ point }}</li>
+              }
+            </ul>
+
+            <div class="project__tags">
+              @for (tech of project.technologies; track tech) {
+                <span>{{ tech }}</span>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

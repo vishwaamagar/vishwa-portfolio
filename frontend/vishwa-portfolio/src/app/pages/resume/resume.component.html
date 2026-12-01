@@ -1,0 +1,37 @@
+<section id="resume" class="section resume">
+  <div class="section-inner">
+    <p class="section-label">Resume</p>
+    <h2 class="section-title">Professional snapshot</h2>
+    <p class="section-lead">
+      Resume content represented directly for quick review. Add your PDF later if you want a downloadable file.
+    </p>
+
+    <div class="resume__sheet">
+      <header>
+        <div>
+          <h3>{{ profile.name }}</h3>
+          <p>{{ profile.title }} · {{ profile.experience }} experience</p>
+        </div>
+        <a class="btn btn-ghost" href="#contact">Request full resume</a>
+      </header>
+
+      <p class="resume__summary">{{ profile.summary }}</p>
+
+      <div class="resume__experience">
+        @for (job of experience; track job.company) {
+          <article>
+            <div class="resume__job-head">
+              <h4>{{ job.role }} · {{ job.company }}</h4>
+              <span>{{ job.location }} · {{ job.period }}</span>
+            </div>
+            <ul>
+              @for (bullet of job.bullets; track bullet) {
+                <li>{{ bullet }}</li>
+              }
+            </ul>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>

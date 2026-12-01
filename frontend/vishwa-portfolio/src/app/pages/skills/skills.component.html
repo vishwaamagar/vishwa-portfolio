@@ -1,0 +1,41 @@
+<section id="skills" class="section skills">
+  <div class="section-inner">
+    <p class="section-label">Tech Stack</p>
+    <h2 class="section-title">Tools I use to ship</h2>
+    <p class="section-lead">
+      Interactive categories from the resume — no fake skill percentages.
+    </p>
+
+    @if (loading) {
+      <p class="skills__status">Loading tech stack…</p>
+    } @else {
+      @if (error) {
+        <p class="skills__status skills__status--warn">{{ error }}</p>
+      }
+
+      <div class="skills__layout">
+        <div class="skills__tabs" role="tablist" aria-label="Skill categories">
+          @for (category of categories; track category.category) {
+            <button
+              type="button"
+              role="tab"
+              [attr.aria-selected]="activeCategory === category.category"
+              [class.active]="activeCategory === category.category"
+              (click)="selectCategory(category.category)">
+              {{ category.category }}
+            </button>
+          }
+        </div>
+
+        <div class="skills__panel" role="tabpanel">
+          <h3>{{ activeCategory }}</h3>
+          <div class="skills__tags">
+            @for (skill of activeSkills; track skill) {
+              <span>{{ skill }}</span>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,26 @@
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 1.8rem var(--page-pad) 2.2rem;
+  background: rgba(0, 0, 0, 0.18);
+  overflow-x: clip;
+}
+
+.footer__inner {
+  width: min(100%, var(--max));
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  color: var(--muted);
+}
+
+.footer strong {
+  font-family: var(--font-display);
+  color: var(--text);
+  letter-spacing: 0.08em;
+}
+
+.footer strong span {
+  color: var(--accent);
+}

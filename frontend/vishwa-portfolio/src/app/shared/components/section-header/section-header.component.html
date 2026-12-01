@@ -1,0 +1,10 @@
+<header class="section-header">
+  <span class="section-header__mark" aria-hidden="true"></span>
+  <h2 class="section-header__title" [attr.id]="headingId || null">{{ title }}</h2>
+  @if (subtitle) {
+    <p class="section-header__subtitle">{{ subtitle }}</p>
+  }
+  @if (showRule) {
+    <div class="section-header__rule" aria-hidden="true"></div>
+  }
+</header>

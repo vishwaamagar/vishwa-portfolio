@@ -1,0 +1,62 @@
+.resume__sheet {
+  margin-top: 2rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: calc(var(--radius) + 6px);
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  box-shadow: var(--shadow);
+}
+
+.resume__sheet > header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: start;
+  margin-bottom: 1.2rem;
+}
+
+.resume__sheet h3 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 0.3rem;
+}
+
+.resume__sheet header p,
+.resume__summary,
+.resume__job-head span,
+.resume__experience li {
+  color: var(--ink-soft);
+}
+
+.resume__summary {
+  max-width: 48rem;
+  margin-bottom: 1.6rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.resume__experience {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.resume__job-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+}
+
+.resume__job-head h4 {
+  font-size: 1.15rem;
+}
+
+.resume__experience ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.resume__experience li + li {
+  margin-top: 0.35rem;
+}
