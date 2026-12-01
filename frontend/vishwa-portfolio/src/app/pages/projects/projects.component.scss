@@ -16,8 +16,26 @@
   border-radius: 1.25rem;
   overflow: hidden;
   background: var(--surface);
-  transition: border-color 0.25s ease;
   min-width: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease,
+    border-color 0.25s ease;
+}
+
+.project--from-right {
+  transform: translate3d(3rem, 0, 0);
+}
+
+.project--from-left {
+  transform: translate3d(-3rem, 0, 0);
+}
+
+.project.is-visible {
+  opacity: 1;
+  transform: none;
 }
 
 .project:hover {
@@ -28,7 +46,9 @@
   position: relative;
   min-height: 12rem;
   overflow: hidden;
-  background: var(--bg-2);
+  background-color: var(--bg-2);
+  background-size: cover;
+  background-position: center;
 }
 
 .project__image {
@@ -49,14 +69,6 @@
 .project__content {
   padding: 0.25rem 1.1rem 1.25rem;
   min-width: 0;
-}
-
-.project__role {
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 0.45rem;
 }
 
 .project h3 {
@@ -149,5 +161,30 @@
   .project--reverse .project__visual,
   .project--reverse .project__content {
     order: initial;
+  }
+
+  .project--from-right {
+    transform: translate3d(1.75rem, 0, 0);
+  }
+
+  .project--from-left {
+    transform: translate3d(-1.75rem, 0, 0);
+  }
+
+  .project.is-visible {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project,
+  .project--from-right,
+  .project--from-left,
+  .project.is-visible,
+  .project__image {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
   }
 }

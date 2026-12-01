@@ -84,7 +84,15 @@
         </div>
       </aside>
 
-      <form class="contact__form" [formGroup]="form" (ngSubmit)="submit()" novalidate appReveal>
+      <form class="contact__form" [formGroup]="form" (ngSubmit)="submit()" novalidate [attr.aria-busy]="submitting" appReveal>
+        <input
+          class="contact__honey"
+          type="checkbox"
+          tabindex="-1"
+          autocomplete="off"
+          formControlName="botcheck"
+          aria-hidden="true" />
+
         <div class="contact__row">
           <label [class.invalid]="hasError('firstName')">
             <span>FIRST NAME</span>
@@ -118,7 +126,7 @@
           <p class="contact__feedback contact__feedback--err" role="alert">{{ errorMessage }}</p>
         }
 
-        <button class="contact__submit" type="submit" [disabled]="submitting">
+        <button class="contact__submit" type="submit" [disabled]="submitting" [attr.aria-disabled]="submitting">
           <span>{{ submitting ? 'SENDING...' : 'SEND MESSAGE' }}</span>
           @if (!submitting) {
             <span class="contact__submit-arrow" aria-hidden="true">→</span>

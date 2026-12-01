@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { EmailService } from '../../services/email.service';
 import { SectionHeaderComponent } from '../../shared/components/section-header/section-header.component';
@@ -15,6 +15,7 @@ import { RevealDirective } from '../../shared/directives/reveal.directive';
 export class ContactComponent {
   private readonly fb = inject(FormBuilder);
   private readonly emailService = inject(EmailService);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   readonly linkedInUrl = 'https://www.linkedin.com/in/vishwaraj-magar-a16b543a1';
   readonly whatsAppUrl = 'https://wa.me/919172776574';
@@ -30,7 +31,8 @@ export class ContactComponent {
     lastName: ['', [Validators.required, Validators.maxLength(50)]],
     email: ['', [Validators.required, Validators.email, Validators.maxLength(256)]],
     subject: ['', [Validators.required, Validators.maxLength(200)]],
-    message: ['', [Validators.required, Validators.maxLength(4000)]]
+    message: ['', [Validators.required, Validators.maxLength(4000)]],
+    botcheck: [false]
   });
 
   async submit(): Promise<void> {
@@ -43,12 +45,19 @@ export class ContactComponent {
 
     if (this.form.invalid) {
       this.form.markAllAsTouched();
-      this.errorMessage = 'Please complete all required fields with valid information.';
+      this.errorMessage = 'Please complete name, email, subject, and message with valid information.';
+      this.cdr.markForCheck();
       return;
     }
 
     const value = this.form.getRawValue();
+    if (value.botcheck) {
+      this.cdr.markForCheck();
+      return;
+    }
+
     this.submitting = true;
+    this.cdr.markForCheck();
 
     try {
       await this.emailService.sendContactMessage({
@@ -58,22 +67,25 @@ export class ContactComponent {
         subject: value.subject.trim(),
         message: value.message.trim()
       });
-      this.successMessage = 'MESSAGE SENT SUCCESSFULLY';
+      this.successMessage =
+        'MESSAGE SENT SUCCESSFULLY. If it is not in the inbox, check the Spam/Promotions folder for FormSubmit.';
       this.form.reset({
         firstName: '',
         lastName: '',
         email: '',
         subject: '',
-        message: ''
+        message: '',
+        botcheck: false
       });
     } catch (error) {
-      const err = error as { status?: number; text?: string; message?: string };
-      console.error('EmailJS failed:', error);
-      console.error('EmailJS status:', err?.status);
-      console.error('EmailJS text:', err?.text ?? err?.message);
-      this.errorMessage = 'UNABLE TO SEND MESSAGE';
+      const err = error as { message?: string };
+      console.error('Contact form failed:', error);
+      this.errorMessage =
+        err?.message ||
+        'Unable to send the message right now. Please email vishwarajmagar09@gmail.com directly.';
     } finally {
       this.submitting = false;
+      this.cdr.markForCheck();
     }
   }
 

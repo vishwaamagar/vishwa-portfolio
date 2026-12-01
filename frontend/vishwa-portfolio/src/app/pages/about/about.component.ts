@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { SectionHeaderComponent } from '../../shared/components/section-header/section-header.component';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
+import { assetUrl, onImageError } from '../../shared/utils/image-fallback';
 
 @Component({
   selector: 'app-about',
@@ -11,6 +12,8 @@ import { RevealDirective } from '../../shared/directives/reveal.directive';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AboutComponent {
+  readonly profileImage = assetUrl('assets/images/vishwa-profile.jpeg');
+  readonly onImageError = onImageError;
   readonly highlights = [
     { value: '2+', label: 'Years Experience' },
     { value: 'FULL STACK', label: '.NET Developer' },

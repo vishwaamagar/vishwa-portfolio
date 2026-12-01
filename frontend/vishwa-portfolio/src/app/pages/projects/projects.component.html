@@ -5,25 +5,28 @@
     </div>
 
     <div class="projects__list">
-      @for (project of projects; track project.id) {
+      @for (project of projects; track project.id; let i = $index) {
         <article
           class="project"
           [attr.data-project-name]="project.title"
-          [ngClass]="{ 'project--reverse': project.reverse }"
-          appReveal>
-          <div class="project__visual">
+          [ngClass]="{
+            'project--reverse': project.reverse,
+            'project--from-right': i % 2 === 0,
+            'project--from-left': i % 2 === 1
+          }">
+          <div class="project__visual" [style.background-image]="'url(' + imageSrc(project.image) + ')'">
             <img
               class="project__image"
-              [src]="project.image"
+              [src]="imageSrc(project.image)"
               [alt]="project.imageAlt"
               width="960"
               height="640"
-              loading="lazy"
-              decoding="async" />
+              [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+              decoding="async"
+              (error)="onImageError($event)" />
           </div>
 
           <div class="project__content">
-            <p class="project__role">{{ project.role }}</p>
             <h3>{{ project.title }}</h3>
             <p class="project__description">{{ project.description }}</p>
 

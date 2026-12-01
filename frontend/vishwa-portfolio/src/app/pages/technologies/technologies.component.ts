@@ -44,9 +44,8 @@ export class TechnologiesComponent {
         { name: 'ASP.NET Web API', logo: 'dotnet' },
         { name: 'RESTful API', logo: 'api' },
         { name: 'Web Services', logo: 'api' },
-        { name: 'WinForms', logo: 'dotnet' },
-        { name: 'WPF', logo: 'dotnet' },
-        { name: 'MVVM', logo: 'architecture' }
+        { name: 'ASPX Pages', logo: 'aspx' },
+        { name: 'WPF', logo: 'dotnet' }
       ]
     },
     {
@@ -56,11 +55,27 @@ export class TechnologiesComponent {
       description: 'Data & persistence',
       domainIcon: 'database',
       items: [
+        { name: 'SQL', logo: 'sqlserver' },
         { name: 'SQL Server', logo: 'sqlserver' },
         { name: 'Stored Procedures', logo: 'database' },
         { name: 'ADO.NET', logo: 'dotnet' },
         { name: 'Entity Framework', logo: 'dotnet' },
         { name: 'LINQ', logo: 'code' }
+      ]
+    },
+    {
+      key: 'other',
+      index: '04',
+      category: 'OTHER',
+      description: 'Tools & platform services',
+      domainIcon: 'other',
+      items: [
+        { name: 'Visual Studio', logo: 'visualstudio' },
+        { name: 'Postman', logo: 'postman' },
+        { name: 'Dependency Injection (DI)', logo: 'architecture' },
+        { name: 'Azure', logo: 'azure' },
+        { name: 'Swagger', logo: 'swagger' },
+        { name: 'Git', logo: 'git' }
       ]
     }
   ];

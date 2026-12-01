@@ -5,16 +5,18 @@
     </div>
 
     <div class="about__layout">
-      <div class="about__visual" appReveal>
-        <figure class="about__frame">
+      <div class="about__visual">
+        <figure class="about__frame" [style.background-image]="'url(' + profileImage + ')'">
           <img
             class="about__image"
-            src="Vishwa_img.jpeg"
+            [src]="profileImage"
             alt="Vishwaraj Magar"
             width="640"
             height="800"
-            loading="lazy"
-            decoding="async" />
+            loading="eager"
+            [attr.fetchpriority]="'high'"
+            decoding="async"
+            (error)="onImageError($event)" />
         </figure>
       </div>
 

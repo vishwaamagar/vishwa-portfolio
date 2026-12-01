@@ -139,6 +139,10 @@
   --panel-accent: #3eb6d8;
 }
 
+.panel--other {
+  --panel-accent: #e2b340;
+}
+
 .panel:hover {
   transform: translateY(-3px);
   border-color: color-mix(in srgb, var(--panel-accent) 62%, var(--line-strong));
@@ -308,17 +312,12 @@ html[data-theme='light'] {
   }
 }
 
-/* Tablet / medium desktop: Frontend | Backend equal height; Database own row */
-@media (min-width: 760px) and (max-width: 1109px) {
+/* Tablet and up: 2x2 equal panels */
+@media (min-width: 760px) {
   .tech-panels {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
     align-items: stretch;
-  }
-
-  .panel--database {
-    grid-column: 1 / -1;
-    height: auto;
   }
 
   .panel {
@@ -335,12 +334,9 @@ html[data-theme='light'] {
   }
 }
 
-/* Large desktop: three equal-height panels */
 @media (min-width: 1110px) {
   .tech-panels {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.6rem;
-    align-items: stretch;
   }
 
   .panel {

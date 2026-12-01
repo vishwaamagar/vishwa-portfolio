@@ -1,7 +1,15 @@
 import { NgClass } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  OnDestroy,
+  inject
+} from '@angular/core';
 import { SectionHeaderComponent } from '../../shared/components/section-header/section-header.component';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
+import { assetUrl, onImageError } from '../../shared/utils/image-fallback';
 
 @Component({
   selector: 'app-projects',
@@ -11,15 +19,19 @@ import { RevealDirective } from '../../shared/directives/reveal.directive';
   styleUrl: './projects.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class ProjectsComponent {
+export class ProjectsComponent implements AfterViewInit, OnDestroy {
+  private readonly host = inject(ElementRef<HTMLElement>);
+  private observer?: IntersectionObserver;
+
+  readonly onImageError = onImageError;
+  readonly imageSrc = assetUrl;
   readonly projects = [
     {
       id: 'askapollo',
       title: 'AskApollo Healthcare Platform',
-      role: 'Developer',
       description:
         'Healthcare platform work spanning User Portal and Admin Portal features, appointment workflows, patient management, payment workflows, and migration from ASP.NET Web Forms/ASPX to Angular.',
-      image: 'Connected Care_ Healthcare Technology in Focus.png',
+      image: 'assets/images/project-askapollo.png',
       imageAlt: 'AskApollo Healthcare Platform',
       reverse: false,
       technologies: [
@@ -47,10 +59,9 @@ export class ProjectsComponent {
     {
       id: 'buynext',
       title: 'GST BuyNext',
-      role: 'Team Member',
       description:
         'Seller order management platform with order processing, transaction workflows, and Razorpay payment gateway integration including server-side signature verification.',
-      image: 'E-commerce Dashboard with Shopping Essentials.png',
+      image: 'assets/images/project-buynext.png',
       imageAlt: 'GST BuyNext',
       reverse: true,
       technologies: [
@@ -78,10 +89,9 @@ export class ProjectsComponent {
     {
       id: 'tickvibe',
       title: 'GST TICKVIBE',
-      role: 'Team Member',
       description:
         'Web-based ticketing platform with category and priority workflows, ticket lifecycle management, employee and customer modules, and real-time customer-agent messaging.',
-      image: 'Modern Helpdesk Ticketing Workspace.png',
+      image: 'assets/images/project-tickvibe.png',
       imageAlt: 'GST TICKVIBE',
       reverse: false,
       technologies: ['C#', 'ASP.NET MVC', 'HTML', 'CSS', 'JavaScript', 'ADO.NET', 'SQL Server'],
@@ -95,4 +105,38 @@ export class ProjectsComponent {
       ]
     }
   ];
+
+  ngAfterViewInit(): void {
+    const cards = Array.from(this.host.nativeElement.querySelectorAll('.project')) as HTMLElement[];
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealIfVisible = (card: HTMLElement) => {
+      const rect = card.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        card.classList.add('is-visible');
+      }
+    };
+
+    if (reducedMotion) {
+      cards.forEach((card) => card.classList.add('is-visible'));
+      return;
+    }
+
+    cards.forEach(revealIfVisible);
+
+    this.observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          entry.target.classList.toggle('is-visible', entry.isIntersecting);
+        }
+      },
+      { threshold: 0.05, rootMargin: '0px 0px -5% 0px' }
+    );
+
+    cards.forEach((card) => this.observer?.observe(card));
+    window.setTimeout(() => cards.forEach(revealIfVisible), 250);
+  }
+
+  ngOnDestroy(): void {
+    this.observer?.disconnect();
+  }
 }

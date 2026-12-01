@@ -36,21 +36,19 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
     { id: 'contact', label: 'GET IN TOUCH' }
   ];
 
-  private sectionObserver?: IntersectionObserver;
+  private readonly sectionIds = ['home', ...this.links.map((link) => link.id)];
   private scrollRaf = 0;
-  private removeScrollListener?: () => void;
+  private removeListeners?: () => void;
   private clicking = false;
   private clickTimer = 0;
 
   ngAfterViewInit(): void {
-    this.setupActiveSectionObserver();
-    this.setupScrolledStateListener();
+    this.setupScrollTracking();
     this.syncHashSection();
   }
 
   ngOnDestroy(): void {
-    this.sectionObserver?.disconnect();
-    this.removeScrollListener?.();
+    this.removeListeners?.();
     if (this.scrollRaf) {
       cancelAnimationFrame(this.scrollRaf);
     }
@@ -76,7 +74,8 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
 
     const target = document.getElementById(id);
     if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const top = window.scrollY + target.getBoundingClientRect().top - this.navOffset();
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
       history.replaceState(null, '', `#${id}`);
     }
 
@@ -85,7 +84,8 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
     }
     this.clickTimer = window.setTimeout(() => {
       this.clicking = false;
-    }, 900);
+      this.updateActiveFromScroll();
+    }, 1100);
   }
 
   toggleTheme(): void {
@@ -97,74 +97,81 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
     return this.themeService.theme() === 'dark';
   }
 
+  private navOffset(): number {
+    const raw = getComputedStyle(document.documentElement).getPropertyValue('--nav-h');
+    const navHeight = Number.parseFloat(raw) || 84;
+    return navHeight + 12;
+  }
+
   private syncHashSection(): void {
     const hash = window.location.hash.replace('#', '');
     if (hash && (this.links.some((link) => link.id === hash) || hash === 'home')) {
       this.activeSection = hash;
       this.cdr.markForCheck();
       queueMicrotask(() => {
-        document.getElementById(hash)?.scrollIntoView({ behavior: 'auto', block: 'start' });
+        const target = document.getElementById(hash);
+        if (!target) {
+          return;
+        }
+        const top = window.scrollY + target.getBoundingClientRect().top - this.navOffset();
+        window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
       });
     }
   }
 
-  private setupActiveSectionObserver(): void {
-    this.sectionObserver = new IntersectionObserver(
-      (entries) => {
-        if (this.clicking) {
-          return;
-        }
+  private updateActiveFromScroll(): void {
+    if (this.clicking) {
+      return;
+    }
 
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    const probe = this.navOffset() + 8;
+    let current = this.sectionIds[0];
 
-        if (visible?.target?.id && visible.target.id !== this.activeSection) {
-          this.activeSection = visible.target.id;
-          this.cdr.markForCheck();
-        }
-      },
-      { rootMargin: '-35% 0px -50% 0px', threshold: [0.12, 0.28, 0.45] }
-    );
-
-    queueMicrotask(() => {
-      for (const id of ['home', ...this.links.map((link) => link.id)]) {
-        const el = document.getElementById(id);
-        if (el) {
-          this.sectionObserver?.observe(el);
-        }
+    for (const id of this.sectionIds) {
+      const el = document.getElementById(id);
+      if (!el) {
+        continue;
       }
-    });
+
+      if (el.getBoundingClientRect().top - probe <= 0) {
+        current = id;
+      }
+    }
+
+    const doc = document.documentElement;
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 48) {
+      current = 'contact';
+    }
+
+    const scrolled = window.scrollY > 12;
+    if (current !== this.activeSection || scrolled !== this.scrolled) {
+      this.activeSection = current;
+      this.scrolled = scrolled;
+      this.cdr.markForCheck();
+    }
   }
 
-  private setupScrolledStateListener(): void {
+  private setupScrollTracking(): void {
     this.zone.runOutsideAngular(() => {
-      const onScroll = () => {
+      const onFrame = () => {
+        this.scrollRaf = 0;
+        this.zone.run(() => this.updateActiveFromScroll());
+      };
+
+      const schedule = () => {
         if (this.scrollRaf) {
           return;
         }
-
-        this.scrollRaf = requestAnimationFrame(() => {
-          this.scrollRaf = 0;
-          const scrolled = window.scrollY > 12;
-          const nearBottom =
-            window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 96;
-
-          if (scrolled !== this.scrolled || (nearBottom && !this.clicking && this.activeSection !== 'contact')) {
-            this.zone.run(() => {
-              this.scrolled = scrolled;
-              if (nearBottom && !this.clicking) {
-                this.activeSection = 'contact';
-              }
-              this.cdr.markForCheck();
-            });
-          }
-        });
+        this.scrollRaf = requestAnimationFrame(onFrame);
       };
 
-      window.addEventListener('scroll', onScroll, { passive: true });
-      this.removeScrollListener = () => window.removeEventListener('scroll', onScroll);
-      onScroll();
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule);
+      this.removeListeners = () => {
+        window.removeEventListener('scroll', schedule);
+        window.removeEventListener('resize', schedule);
+      };
+      schedule();
     });
   }
 }
