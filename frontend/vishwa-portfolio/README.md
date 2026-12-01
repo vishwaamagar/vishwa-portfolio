@@ -2,9 +2,9 @@
 
 A modern, responsive personal portfolio website built with Angular.
 
-**Live site:** [https://vishwamagar.github.io/vishwa-portfolio/](https://vishwamagar.github.io/vishwa-portfolio/)
+**Live site:** [https://vishwaamagar.github.io/vishwa-portfolio/](https://vishwaamagar.github.io/vishwa-portfolio/)
 
-**GitHub:** [https://github.com/VishwaMagar/vishwa-portfolio](https://github.com/VishwaMagar/vishwa-portfolio)
+**GitHub:** [https://github.com/vishwaamagar/vishwa-portfolio](https://github.com/vishwaamagar/vishwa-portfolio)
 
 ## Overview
 

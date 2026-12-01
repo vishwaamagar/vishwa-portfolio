@@ -156,9 +156,9 @@ The UI does not show a Subject field. The frontend sends a default subject (`Por
 
 Frontend is published on GitHub Pages:
 
-[https://vishwamagar.github.io/vishwa-portfolio/](https://vishwamagar.github.io/vishwa-portfolio/)
+[https://vishwaamagar.github.io/vishwa-portfolio/](https://vishwaamagar.github.io/vishwa-portfolio/)
 
-Source: [https://github.com/VishwaMagar/vishwa-portfolio](https://github.com/VishwaMagar/vishwa-portfolio)
+Source: [https://github.com/vishwaamagar/vishwa-portfolio](https://github.com/vishwaamagar/vishwa-portfolio)
 
 ---
 
