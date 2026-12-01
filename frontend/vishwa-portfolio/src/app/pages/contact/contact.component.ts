@@ -68,7 +68,7 @@ export class ContactComponent {
         message: value.message.trim()
       });
       this.successMessage =
-        'MESSAGE SENT SUCCESSFULLY. If it is not in the inbox, check the Spam/Promotions folder for FormSubmit.';
+        'MESSAGE SENT SUCCESSFULLY !';
       this.form.reset({
         firstName: '',
         lastName: '',
